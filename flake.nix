@@ -18,11 +18,14 @@
       };
 
       extraChecks =
-        { doc, ... }:
+        { doc, libraryMembers, pkgs, ... }:
         {
-          doc-word = doc "example-word" [ "default" "json" ] [ "-D" "warnings" ];
-          doc-number = doc "example-number" [ "default" ] [ "-D" "warnings" ];
-          doc-sentence = doc "example-sentence" [ "default" ] [ "-D" "warnings" ];
+          doc = pkgs.linkFarm "workspace-doc" (
+            pkgs.lib.mapAttrs (
+              name: _: doc name [ "default" ] [ "-D" "warnings" ]
+            ) libraryMembers
+          );
+          doc-word-json = doc "example-word" [ "default" "json" ] [ "-D" "warnings" ];
         };
     };
 }

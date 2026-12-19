@@ -1,5 +1,10 @@
 [workspace]
-members = ["crates/example-word", "crates/example-number", "crates/example-sentence"]
+members = [
+    "crates/example-word",
+    "crates/example-number",
+    "crates/example-sentence",
+    "crates/example-fixtures",
+]
 exclude = ["signal"]
 resolver = "3"
 

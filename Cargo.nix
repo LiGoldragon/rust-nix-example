@@ -43,6 +43,16 @@ rec {
   # You can override the features with
   # workspaceMembers."${crateName}".build.override { features = [ "default" "feature1" ... ]; }.
   workspaceMembers = {
+    "example-fixtures" = rec {
+      packageId = "example-fixtures";
+      build = internal.buildRustCrateWithFeatures {
+        packageId = "example-fixtures";
+      };
+
+      # Debug support which might change between releases.
+      # File a bug if you depend on any for non-debug work!
+      debug = internal.debugCrate { inherit packageId; };
+    };
     "example-number" = rec {
       packageId = "example-number";
       build = internal.buildRustCrateWithFeatures {
@@ -114,6 +124,14 @@ rec {
         };
         resolvedDefaultFeatures = [ "default" "std" ];
       };
+      "example-fixtures" = rec {
+        crateName = "example-fixtures";
+        version = "0.1.0";
+        edition = "2024";
+        src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/example-fixtures; };
+        libName = "example_fixtures";
+
+      };
       "example-number" = rec {
         crateName = "example-number";
         version = "0.1.0";
@@ -131,7 +149,7 @@ rec {
       };
       "example-sentence" = rec {
         crateName = "example-sentence";
-        version = "0.1.0";
+        version = "0.1.1";
         edition = "2024";
         crateBin = [
           {
@@ -160,6 +178,12 @@ rec {
             name = "example-word";
             packageId = "example-word";
             features = [ "json" ];
+          }
+        ];
+        devDependencies = [
+          {
+            name = "example-fixtures";
+            packageId = "example-fixtures";
           }
         ];
 

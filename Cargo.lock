@@ -9,6 +9,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
+name = "example-fixtures"
+version = "0.1.0"
+
+[[package]]
 name = "example-number"
 version = "0.1.0"
 dependencies = [
@@ -17,9 +21,10 @@ dependencies = [
 
 [[package]]
 name = "example-sentence"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
+ "example-fixtures",
  "example-number",
  "example-signal",
  "example-word",

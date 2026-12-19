@@ -1,6 +1,6 @@
 [package]
 name = "example-sentence"
-version = "0.1.0"
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -15,3 +15,6 @@ example-word.workspace = true
 example-number.workspace = true
 example-signal.workspace = true
 anyhow.workspace = true
+
+[dev-dependencies]
+example-fixtures = { path = "../example-fixtures" }

@@ -1,11 +1,12 @@
 //! Runs the built command, found the way cargo names it.
 
+use example_fixtures::TWO_WORD_SENTENCE;
 use std::process::Command;
 
 #[test]
 fn command_describes_its_arguments() {
     let output = Command::new(env!("CARGO_BIN_EXE_example-sentence"))
-        .args(["quiet", "river"])
+        .args(TWO_WORD_SENTENCE.split_whitespace())
         .output()
         .unwrap();
     assert!(output.status.success());

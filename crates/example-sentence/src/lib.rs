@@ -37,9 +37,13 @@ impl Sentence {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use example_fixtures::TWO_WORD_SENTENCE;
 
     #[test]
     fn two_words_are_counted() {
-        assert_eq!(Sentence::parse("quiet river").unwrap().count(), Count(2));
+        assert_eq!(
+            Sentence::parse(TWO_WORD_SENTENCE).unwrap().count(),
+            Count(2)
+        );
     }
 }
