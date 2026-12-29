@@ -11,10 +11,9 @@ A Cargo workspace built one Nix derivation per crate on
 - `example-fixtures` — a workspace library used only as a dev-dependency.
   Its own manifest marks it `test-only = true` under
   `[package.metadata.build-base]`.
-- `signal/` — `example-signal`, reached by the workspace as a git dependency
-  the way `signal-flow` is reached by `flow`. It names `example-word` by this
-  repository's git URL; the workspace's `[patch]` resolves that edge to its own
-  path crate, as flow does for `flow-ethos`.
+- `signal/` — `example-signal`, reached by the workspace as a git dependency.
+  It names `example-word` by this repository's git URL; the workspace's
+  `[patch]` resolves that edge to its own path crate.
 
 `nix build` joins the members not marked test-only; the fixture still has
 an individual package. `nix build .#checks.x86_64-linux.default` runs every

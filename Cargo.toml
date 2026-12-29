@@ -34,6 +34,6 @@ all = { level = "warn", priority = -1 }
 
 # example-signal names example-word by this repository's git URL. Resolve that
 # edge to the workspace's own path crate, so the workspace has one example-word
-# package identity, as flow does for flow-ethos.
+# package identity.
 [patch."https://github.com/LiGoldragon/rust-nix-example"]
 example-word = { path = "crates/example-word" }

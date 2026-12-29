@@ -1,6 +1,5 @@
-# A contract crate reached by the workspace as a git dependency, the way
-# signal-flow is reached by flow. It names example-word by this repository's
-# git URL, as signal-flow names flow-ethos; the workspace patches that edge to
+# A contract crate reached by the workspace as a git dependency. It names
+# example-word by this repository's git URL; the workspace patches that edge to
 # its own path crate. It is its own workspace, outside the root one.
 [workspace]
 
